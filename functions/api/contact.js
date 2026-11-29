@@ -14,12 +14,12 @@ export async function onRequestPost({ request, env }) {
 
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim();
-  const subject = String(body.subject || "").trim().replace(/[\\r\\n]+/g, " ");
+  const subject = String(body.subject || "").trim().replace(/[\r\n]+/g, " ");
   const message = String(body.message || "").trim();
 
   if (
     name.length < 2 || name.length > 100 ||
-    !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
     subject.length < 2 || subject.length > 150 ||
     message.length < 10 || message.length > 5000
   ) {
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env }) {
         to: [env.CONTACT_TO],
         reply_to: email,
         subject: "Contact form: " + subject,
-        text: "New contact form submission\\n\\nName: " + name + "\\nEmail: " + email + "\\nSubject: " + subject + "\\n\\nMessage:\\n" + message
+        text: "New contact form submission\n\nName: " + name + "\nEmail: " + email + "\nSubject: " + subject + "\n\nMessage:\n" + message
       })
     });
 
