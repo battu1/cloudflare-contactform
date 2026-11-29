@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #172033; background: #f3f6fb; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.wrap { width: 100%; max-width: 560px; }
+.card { background: #fff; padding: 36px; border: 1px solid #e4e9f2; border-radius: 18px; box-shadow: 0 18px 55px #1c2d4b12; }
+.eyebrow { margin: 0 0 10px; color: #4965dc; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0; font-size: clamp(30px, 6vw, 40px); }
+.intro { color: #667085; line-height: 1.6; margin: 10px 0 26px; }
+form { display: grid; gap: 10px; }
+label { margin-top: 8px; font-size: 14px; font-weight: 650; }
+input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #d7deea; border-radius: 9px; font: inherit; color: inherit; background: white; }
+input:focus, textarea:focus { outline: 3px solid #4965dc22; border-color: #4965dc; }
+textarea { resize: vertical; }
+button { margin-top: 12px; border: 0; border-radius: 9px; padding: 14px 18px; color: white; background: #405de6; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+#status { min-height: 1.4em; margin: 4px 0 0; font-size: 14px; color: #475467; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 480px) { .card { padding: 26px 20px; } }
